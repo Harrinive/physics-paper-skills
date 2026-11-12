@@ -1,0 +1,144 @@
+\usepackage[scaled]{beramono}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}		% for math equation
+\usepackage{amsthm} 	% for proof
+\usepackage{hyperref}
+\usepackage{amssymb}
+\usepackage{mdframed}
+\usepackage{mathrsfs} % very curly math symbols \mathscr{}
+% \usepackage{cleveref}
+% \usepackage{physics}
+% \usepackage{subfigure}
+\usepackage{colortbl}
+\usepackage[table]{xcolor}
+\usepackage{bbm}	% small case blackboard bold: \mathbbm
+
+\usepackage{graphicx}       % Include figure files
+\usepackage{braket}         % Dirac bra-ket notation
+\usepackage{dcolumn}        % Align table columns on decimal point
+\usepackage{bm}             % bold math
+\usepackage[numbers,sort&compress]{natbib}  % numeric citations [1], [1--3]
+\usepackage{amsfonts}       % for real number set R
+\usepackage{amstext}        % for \mathrm{}
+\usepackage{url}            % write url while citing
+\usepackage{booktabs}       % for table
+\setlength{\heavyrulewidth}{0.8pt}
+\setlength{\lightrulewidth}{0.4pt}
+\setlength{\cmidrulewidth}{0.4pt}
+\usepackage{threeparttable} % for table
+\usepackage{float}			% for H option in figure environment
+
+\definecolor{deepblue}{HTML}{002AA0}
+\definecolor{nupurple}{HTML}{441d6e}
+\definecolor{nulightpurple}{HTML}{66408f}
+\definecolor{nubackgroundpurple}{HTML}{f3edfa}
+\definecolor{deepred}{rgb}{0.6,0,0}
+\definecolor{deepgreen}{rgb}{0,0.5,0}
+\definecolor{lightblue}{HTML}{F0F8FF}
+
+\usepackage{listings}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{backcolor}{HTML}{ECEFF1}
+
+% Document style
+\setlength{\parskip}{5pt}
+
+% Improve float placement (prevent all figures from moving to end)
+\renewcommand{\topfraction}{0.9}        % max fraction of floats at top
+\renewcommand{\bottomfraction}{0.8}     % max fraction of floats at bottom
+\setcounter{topnumber}{2}               % max number of floats at top
+\setcounter{bottomnumber}{2}            % max number of floats at bottom
+\setcounter{totalnumber}{4}             % max number of floats on a page
+\renewcommand{\textfraction}{0.07}      % min fraction of text on page
+
+% Code block styling
+\lstdefinestyle{codeblock}{
+	backgroundcolor=\color{backcolor},   
+	commentstyle=\color{codegreen},
+	keywordstyle=\color{deepblue},
+	numberstyle=\tiny\color{codegray},
+	stringstyle=\color{deepgreen},
+	escapechar=\¢,escapebegin=\color{purple}, % highlighting for decorator
+	otherkeywords={with},
+	breakatwhitespace=false,         
+	breaklines=true,      
+	lineskip=1pt,
+	captionpos=b,                    
+	keepspaces=true,
+	language=Python,
+	numbers=left,                    
+	numbersep=6pt,                  
+	showspaces=false,                
+	showstringspaces=false,
+	showtabs=false,                  
+	tabsize=2,
+	frame=single,
+	framerule=0pt,
+	basicstyle=\fontencoding{T1}\ttfamily\footnotesize
+}
+\lstset{style=codeblock,inputpath=code,}
+\newcommand{\pyl}[1]{\lstinline!#1!}
+
+% Math symbols
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\vc}[1]{\mathbf{#1}}
+\newcommand{\xx}{\hspace{4pt}}
+% \newcommand{\qed}{\hfill \(\blacksquare\)}
+\newcommand{\leftto}{\leftarrow}
+
+% math operators
+\newcommand{\td}{\mathrm{d}}
+\newcommand{\derivative}[2]{\frac{\td #1}{\td #2}}
+
+% physics operators
+% \newcommand{\abs}[1]{\left|#1\right|}
+% \newcommand{\bra}[1]{\langle \, #1 \,|}
+% \newcommand{\ket}[1]{|\, #1 \, \rangle}
+\newcommand{\bket}[2]{\langle \, #1 \,|\, #2 \, \rangle}
+\newcommand{\boket}[3]{\langle\, #1 \,|\, #2 \,|\, #3 \,\rangle}
+% \newcommand{\ketbra}[1]{\ket{#1} \bra{#1}}
+% \newcommand{\com}[2]{\left[#1,#2\right]}
+% \newcommand{\dg}{\dag}
+\newcommand{\trr}{\to}
+\newcommand{\mean}[1]{\left\langle \, #1 \, \right\rangle}
+\newcommand{\collapse}[2]{\mathcal{D}[#1]#2}
+\newcommand{\ah}{\hat{a}}
+\newcommand{\ahd}{\hat{a}^\dagger}
+\newcommand{\bh}{\hat{b}}
+\newcommand{\bhd}{\hat{b}^\dagger}
+\newcommand{\commutator}[2]{\left[#1,#2\right]} 
+\newcommand{\opket}[1]{| #1 )}
+\newcommand{\opbra}[1]{( #1 |}
+\newcommand{\opbraket}[2]{( #1 | #2 )}
+\newcommand{\bigket}[1]{\big| #1 \big\rangle}
+\newcommand{\bigbra}[1]{\big\langle #1 \big|}
+\newcommand{\Bigket}[1]{\Big| #1 \Big\rangle}
+\newcommand{\Bigbra}[1]{\Big\langle #1 \Big|}
+\newcommand{\biggket}[1]{\bigg| #1 \bigg\rangle}
+\newcommand{\biggbra}[1]{\bigg\langle #1 \bigg|}
+\newcommand{\Biggket}[1]{\Bigg| #1 \Bigg\rangle}
+\newcommand{\Biggbra}[1]{\Bigg\langle #1 \Bigg|}
+
+% others
+\newcommand{\todo}[1]{\textcolor{nupurple}{\textbf{ToDo: }}\textcolor{nulightpurple}{#1}}
+\newcommand{\highlight}[1]{\textcolor{nulightpurple}{\textit{#1}}}
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\bc}{\begin{center}}
+\newcommand{\ec}{\end{center}}
+\newcommand{\nin}{\noindent}
+\DeclareMathOperator{\rre}{Re}
+\DeclareMathOperator{\iim}{Im}
+\newcommand{\svg}[1]{\textcolor{green}{#1}}
+
+% theorem environments (share one counter per section)
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{property}[lemma]{Property}
+\newtheorem{proposition}[lemma]{Proposition}

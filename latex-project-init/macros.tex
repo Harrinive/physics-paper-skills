@@ -1,0 +1,47 @@
+% Packages and macros of the manuscript. This file is the only place where a
+% symbol of the manuscript is defined; change a symbol here only.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+% Fonts of the document: Computer Modern, the default of REVTeX. The figures
+% load the same font packages (figs/style/figure-fonts.tex for the TikZ figures,
+% plot_style.py for the data figures), so that a figure and the text
+% have the same glyphs.
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{braket}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+% Rules of the tables in the two line widths of the figures (0.8 pt and 0.4 pt).
+\setlength{\heavyrulewidth}{0.8pt}
+\setlength{\lightrulewidth}{0.4pt}
+\setlength{\cmidrulewidth}{0.4pt}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+% REVTeX 4.2f replaces the internals of the array package with its own copies,
+% written for array v2.5 (TeX Live 2024 and earlier); with array v2.6 and later,
+% every p column then fails ("Extra \or"). Keep the array package's own internals.
+\makeatletter
+\let\switch@array\relax
+\g@addto@macro{\UrlBreaks}{\do\-}
+\makeatother
+
+% Statements of the appendices: lemmas, propositions, and theorems share one
+% counter that restarts in each appendix (Lemma A.1, Proposition A.2, ...).
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{theorem}[lemma]{Theorem}
+
+% Skeleton and figure-reference helpers:
+% keypoints: one-claim-per-bullet list during outlining and bullet-first drafting (physics-paper-outline).
+\newenvironment{keypoints}
+    {\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+    {\end{itemize}}
+% \figplaceholder{height}{text}: a framed box that stands for a planned figure.
+\newcommand{\figplaceholder}[2]{%
+    \fbox{\parbox[c][#1][c]{0.94\linewidth}{\centering\small #2}}}
+% \figpanel{label}{panel}: "Fig. 2(a)" as a single hyperlink to that figure.
+\newcommand{\figpanel}[2]{\hyperref[#1]{Fig.~\ref*{#1}(#2)}}
