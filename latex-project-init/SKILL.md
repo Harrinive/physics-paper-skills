@@ -326,7 +326,8 @@ After scaffolding the project:
 | Skill | When |
 |---|---|
 | **[`physics-paper-workflow`](../physics-paper-workflow/SKILL.md)** | Master recipe and stage map for writing the paper |
-| **[`physics-paper-claims`](../physics-paper-claims/SKILL.md)** | Drafting and sharpening `Sections/claims.tex` |
+| **[`physics-paper-claims`](../physics-paper-claims/SKILL.md)** | Drafting and sharpening the claims list (publication: `WRITING_GUIDE.md` or `manuscript-plan.md`; notes: `Sections/claims.tex`) |
+| **[`physics-paper-outline`](../physics-paper-outline/SKILL.md)** | The 1–2 page outline kept in that same publication file |
 | **[`physics-paper-figures`](../physics-paper-figures/SKILL.md)** | Planning `figs/` and `plot_style.py` |
 | **[`physics-vocabulary`](../physics-vocabulary/SKILL.md)** | Setting up `project-vocabulary.json` |
 | **`draw-circuit`** | Drawing superconducting circuit diagrams in TikZ/circuitikz (when installed) |

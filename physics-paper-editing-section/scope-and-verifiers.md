@@ -6,7 +6,8 @@ Section review exists to catch relationships that local chunks cannot see.
 
 - Is the physics spine faithful to the manuscript's promised result?
 - Does the spine's result line name every quantity the section will state
-  exactly (level of precision,
+  exactly, and does `section-brief.md` record any established figure, table, or
+  parameter-sweep domains (level of precision,
   [narrative.md](../physics-language-principles/narrative.md))?
 - Are the physically native quantities identified before formal helpers?
 - Do object scopes and factor conventions remain coherent across the section?
@@ -36,7 +37,8 @@ defined by the micro skill.
   with every new technical term or symbol necessary and defined?
 - Do chunk boundaries preserve cause, implication, and claim strength?
 - Do exact numbers and conditions in the assembled section match the spine's
-  result line, with other claims stated through mechanism plus pointer
+  result line, with other claims stated through mechanism plus pointer and
+  qualitative sweep trends calibrated to the established domains in the brief
   (level of precision,
   [narrative.md](../physics-language-principles/narrative.md))?
 - Are formal statements consistent across chunks?

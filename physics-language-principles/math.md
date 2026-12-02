@@ -44,6 +44,10 @@ Run this check after the type-specific checks whenever a statement neglects, pro
 | **Claim strength** | Match the conclusion to the ledger and evidence: a numerical observation is not promoted to a proof. |
 | **Approximations** | Say a result is approximate once, when it first appears. After that, treat it as given: do not call it approximate again, and do not flag its small error. A passage that discusses the approximation itself is the exception. |
 
+## Numerical and established-domain scope
+
+Evaluate qualitative regime and trend claims on the established figure, table, or sweep window ([narrative.md](narrative.md), level of precision). Never excuse formal-scope or explicit-limit errors, false identities or biconditionals, sign, direction, monotonicity, extremum, or substantial in-window turnover mismatches (including unqualified one-way trends across peaks or turnovers), omitted channels, or operator/category errors ([narrative.md](narrative.md), prose vs math).
+
 ## Formal statements
 
 A theorem, lemma, or bound must be true as written, so it keeps the conditions it needs. Conditions and premises shared by several results are stated once in the setting of the section or appendix and hold throughout without being re-cited at every step. Give a fact a numbered `theorem`, `proposition`, or `lemma` environment only when a later argument cites it, and never cite a step inside the proof of another result (promote that step to its own lemma if needed). Proof-local dummy letters must not reuse symbols reserved across the paper. Proofs follow the same writing rules as the rest of the text: natural language, the physical idea before the formula, and no repetition ([narrative.md](narrative.md), carefulness carries the argument). Keep the steps where the physics, the mechanism, or the order of a bound is decided; for an intermediate mathematical step, either omit it when a physicist can verify it at a glance (telescoping a sum, expanding a product, applying $2\sqrt{xy}\le x+y$, multiplying orthogonal projectors, or counting index ranges) or write it in mathematical notation (sentence principle 12) rather than narrating the algebra in words.
@@ -58,7 +62,7 @@ Run every check below in order.
 
 | Check | What to verify |
 |-------|----------------|
-| **Scope and well-definedness** | Objects defined before use; choices canonical or justified; existence/uniqueness clear; domains and ranges stated or obvious. |
+| **Scope and well-definedness** | Objects defined before use; choices canonical or justified; existence/uniqueness clear; domains and ranges stated or obvious (including domains fixed by a figure, table, or sweep under **Numerical and established-domain scope**). |
 | **Logical completeness** | Key deductive steps and premises are present; conclusions do not need unstated assumptions. Routine algebraic steps and premises already declared in the unit's setting are not missing steps. |
 | **Definitions and notation** | No symbol overload; definitions not silently changed; local notation matches global conventions. Field-standard term meaning is sentence **15**, not this check. |
 | **Quantifiers and generalizations** | "For all …" backed for all cases, not only examples. |

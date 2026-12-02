@@ -102,25 +102,42 @@ claim. Do not produce principle-by-principle `N/A` lists.
   contradiction with another ruling. The agent keeps its own judgment: when it
   thinks a ruling harms the text, it leaves the text as ruled and says so once
   in its report, with its reason. The author decides.
-- Repair a clear finding supported by the source and recheck the affected axis.
-  The limit on repairs ([review-prompts.md](review-prompts.md)) binds the editor
-  as it binds a reviewer.
+- Repair a clear finding supported by the source and recheck the affected axis
+  across all required axes (`scientific_fidelity`, `physics_lead`,
+  `formal_validity`, `terminology_notation`, `prose`). The limit on repairs
+  ([review-prompts.md](review-prompts.md)) binds the editor as it binds a
+  reviewer.
 - A `story_check` finding is decided here: the editor reads the sentence against
   what its paragraph is for and applies the canon's rule for a hard sentence or
   an unneeded clause. Under a copyedit it is reported, not applied.
-- A change the request did not ask for that moves or deletes a clause of the
-  author's wording, or rewrites an author's sentence, is shown to the author before
-  and after. Only a minor language repair that leaves the meaning, the flow, and the
-  level of detail as they are may be silent.
+- Preserve an author's sentence or regime progression when it already satisfies
+  forward order ([sentence.md](../physics-language-principles/sentence.md),
+  principle 13) and passage-level structure checks, unless `substantive`
+  restructuring was requested or a canon failure (stalling order, unframed
+  template run, parallel-unit drift;
+  [narrative.md](../physics-language-principles/narrative.md)) requires
+  reordering. Any change the request did not ask for that reorganizes an
+  author's progression, moves or deletes a clause of the author's wording, or
+  rewrites an author's sentence is shown to the author before and after. Only a
+  minor language repair that leaves the meaning, the flow, and the level of
+  detail as they are may be silent.
 - Do not repair a newly discovered source-level scientific defect outside the
   user's authorized objective; follow the rule for such a defect above.
 - Do not convert a reviewer's `FIX` to `PASS` merely because the editor prefers
-  its own draft. Conversely, when a reviewer's `FIX` introduces fake
-  carefulness—adding a defensive qualifier ("in the form for ...", "in the same
-  form"), repeating a premise or convention already established in the
-  section's setting or ledger, elaborating on routine algebra that a physicist
-  sees at once, or turning natural prose into a rigid template—waive the
-  finding (`waive --reason`) rather than degrading the text.
+  its own draft; waive a `FIX` (`waive --reason`) when the candidate already
+  satisfies the canon (false-positive finding, including valid forward
+  progression under [sentence.md](../physics-language-principles/sentence.md)
+  principle 13 or non-matching banned-name substrings), when a settled author
+  ruling governs, when a prose principle is set aside with stated reason because
+  applying it harms clarity
+  ([SKILL.md](../physics-language-principles/SKILL.md), status of the canon), or
+  when the proposed change violates the repair bounds in
+  [review-prompts.md](review-prompts.md) or the prose-vs-math and
+  established-window precision rules in
+  [narrative.md](../physics-language-principles/narrative.md) (prose vs math;
+  level of precision). Never waive a genuine scientific, formal,
+  directional/monotonicity/turnover, omitted-channel, physical-category,
+  modifier-attachment, or terminology defect.
 - Conflicting scientific repairs require an adjudicator or the author.
 - Stylistic disagreement may be resolved by the editor using the requested
   voice and minimal-change constraint.

@@ -37,8 +37,10 @@ Lead with the edited result. Keep the private physics spine, object ledger, and
 review worksheets out of the response unless they explain a consequential
 choice.
 
-- For `completion: ready`, give the revised text and one concise note about any
-  substantive physics-led restructuring.
+- For `completion: ready`, give the revised text, one concise note about any
+  substantive physics-led restructuring, and before/after text for any
+  unrequested reorganization, clause move or deletion, or sentence rewrite
+  ([quality-contract.md](quality-contract.md)).
 - For `needs_fix`, continue fixing when the source determines the answer; do not
   hand routine quality work back to the user.
 - For `needs_user`, preserve the supported text and ask one specific scientific

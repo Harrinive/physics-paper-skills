@@ -52,7 +52,8 @@ Store:
 ## section-brief.md
 
 Store the section purpose, promised result, physics spine, neighboring context,
-and manuscript conventions. Do not duplicate the full principles files.
+manuscript conventions, and any established figure, table, or parameter-sweep
+domains. Do not duplicate the full principles files.
 
 ## paragraph-map.md
 

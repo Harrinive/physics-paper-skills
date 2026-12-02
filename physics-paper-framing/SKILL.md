@@ -51,7 +51,7 @@ Nature-family journals use an **embedded abstract** (summary paragraph) as the o
 If the paper was built following **[`physics-paper-workflow`](../physics-paper-workflow/SKILL.md)** (claims → figures → abstract → outline → draft), you rarely have to scrap the body, but you **will** redo the introductory 3–4 paragraphs and the conclusion/discussion a few times. It is always better to do this among co-authors than with a referee in the loop.
 
 - **The Conclusion → Introduction back-propagation rule:** By the time you finish drafting the paper and write the conclusion, you have often discovered a clearer, sharper, or more accurate way to state the claims than when you began.
-  - Compare how the Conclusion/Discussion states the findings against the Introduction, the Abstract, and the claims list (`Sections/claims.tex` or manuscript plan).
+  - Compare how the Conclusion/Discussion states the findings against the Introduction, the Abstract, and the claims list (publication manuscript: `WRITING_GUIDE.md` or `manuscript-plan.md`; notes workspace: `Sections/claims.tex`).
   - **If the Conclusion states the point more clearly, revise the Introduction, Abstract, and claims list to match it.**
 - **Promise vs. delivery:**
   - Every question posed in the Introduction must be answered in the body and closed in the Discussion/Conclusion.

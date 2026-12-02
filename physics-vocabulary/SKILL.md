@@ -46,6 +46,11 @@ registry works alone.
 
 - New text uses the `term` or an allowed name. It never uses an `avoid_names` string
   for that object.
+- Registration fixes which words are allowed and which are banned; how a name is
+  introduced in prose follows
+  [names-and-symbols.md](../physics-language-principles/names-and-symbols.md). When a
+  registered name is standard or clear from its own words, use it naturally without an
+  artificial definition sentence or italics.
 - A shortening not listed in `allowed_names` is not approved, even when it is clear.
   If it is wanted, add it.
 - "Don't use X, use Y" from the author is a rename: X goes into `avoid_names`, and the

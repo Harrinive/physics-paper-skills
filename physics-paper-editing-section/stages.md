@@ -38,11 +38,12 @@
 
 Before moving paragraphs or drafting prose:
 
-1. Write the section physics spine: situation → mechanism → relevant quantities
-   → principal result. The result line names every quantity the section states
-   exactly as a result, a comparison, or a condition, in a list beside the spine
-   if there are many; any other number is support or illustration, stated through
-   its mechanism
+1. Write the section physics spine in `section-brief.md`: situation → mechanism
+   → relevant quantities → principal result, plus any established figure, table,
+   or parameter-sweep domains in the brief's context block. The result line names
+   every quantity the section states exactly as a result, a comparison, or a
+   condition, in a list beside the spine if there are many; any other number is
+   support or illustration, stated through its mechanism
    ([narrative.md](../physics-language-principles/narrative.md), level of
    precision).
 2. Write the paragraph map: one line per paragraph, what that paragraph is for.
@@ -74,7 +75,12 @@ Before moving paragraphs or drafting prose:
    Evidence: `python3 scripts/check_prose_patterns.py <file> [--registry project-vocabulary.json]`,
    whose whole-text report also lists restated names and caption sentences
    repeated in the text.
-9. Make structure-level moves only after the physics architecture is coherent.
+9. Make structure-level moves only after the physics architecture is coherent,
+   preserving forward-ordered author progressions
+   ([sentence.md](../physics-language-principles/sentence.md), principle 13)
+   unless requested `substantive` restructuring or a passage-level failure
+   requires reordering, with before/after disclosure as required by
+   [quality-contract.md](../physics-paper-editing/quality-contract.md).
 
 An unresolved essential meaning becomes `needs_user`; do not ask a reviewer to
 guess it.
@@ -110,13 +116,21 @@ For each pending chunk:
    chunk.
 3. A strong section editor may draft the chunk directly. An economy or unknown
    editor uses [scaffolded-mode.md](../physics-paper-editing/scaffolded-mode.md).
-4. Reconcile every new or changed object with the global ledger before writing.
+4. Reconcile every new or changed object with the global ledger before writing;
+   keep downstream explanations in source-supported physical mechanisms rather
+   than already-defined formal bookkeeping
+   ([narrative.md](../physics-language-principles/narrative.md), prose vs math)
+   and follow Stage B item 9 on author progression.
 5. Apply canon closure from the micro skill. Every changed or newly written
    sentence receives all 16 sentence checks; every other applicable canon
    principle is also checked.
 6. Under `reviewed`, run one whole-unit sentence reviewer and one
    terminology-and-notation reviewer on the first draft of the chunk, then every
-   principle specialist triggered by the sentence hit map. Apply the accepted
+   principle specialist owed by a hit the editor has not waived (`waive --reason`
+   when the text already satisfies the canon, a settled ruling governs, a prose
+   principle is set aside because applying it harms clarity, or the proposed
+   change violates the repair and precision bounds of
+   [quality-contract.md](../physics-paper-editing/quality-contract.md)). Apply the accepted
    findings in one batch and re-review only the touched sentences with their
    neighbours as context
    ([scoped-review.md](../physics-paper-editing/scoped-review.md)). The
@@ -175,7 +189,8 @@ the gate does not ask for a reviewer's PASS on the final text.
 4. **Adjudicate.** The main agent rules each must cluster with `stage-e rule`:
    `applied` (repair through the chunk loop; the gate accepts it only when the
    cluster's sentences changed), `waived` with a reason (the text is right, or the
-   fix costs more than it gives), or `deferred` (an owner decision). When
+   fix violates the repair bounds or costs more than it gives under
+   [quality-contract.md](../physics-paper-editing/quality-contract.md)), or `deferred` (an owner decision). When
    reviewers propose incompatible repairs for one cluster, choose one or defer;
    use the conflict adjudicator only for incompatible scientific recommendations.
 5. **Round 2.** Required when round 1 applied a claim or global cluster, because

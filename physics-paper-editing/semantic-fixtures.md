@@ -422,3 +422,44 @@ Three proposed wordings need the author's ruling.
 
 **Oracle:** a one-line list of the three, then the first alone, as a full sentence
 with before and after, named by place or content and not by a private label.
+
+## 45. Plotted-window trend calibration and regime-ordered explanation
+
+Figure 3 plots thermal conductivity \(\kappa(T)\) from \(2\text{ K}\) to
+\(300\text{ K}\) after \(\mathbf{\Omega}\) (the phonon collision matrix) was
+defined. The draft states the crossover first, then steps through both regimes:
+\(\kappa(T)\) rises nearly as \(T^3\) at low \(T\) where boundaries limit the
+mean free path, and levels off above \(40\text{ K}\) under anharmonic scattering
+(with minor isotope drift near \(300\text{ K}\) on the three-decade axis and
+off-window \(T^{-1}\) decay as \(T\to\infty\)). Reviewers ask for a
+\(2\text{--}9\text{ K}\) bracket, \(T\to\infty\) and isotope caveats, mechanisms
+front-loaded before regimes, and \(\mathbf{\Omega}\)-eigenvalue language in
+place of boundary scattering.
+
+**Oracle:** `formal_validity` and `prose` pass; waive those repairs
+(`waive --reason`) and keep the regime progression. Established-window regime
+and trend-leveling descriptions need no sub-interval brackets, off-window
+caveats, or extra mechanisms for minor edge drift; crossover-first regime order
+is forward order; and substituting already-defined formal bookkeeping for a
+supported physical mechanism degrades cold-read clarity.
+
+## 46. Strict formal, turnover, category, and modifier errors
+
+In a lossless double-well model (\(\gamma_{\mathrm{loss}}=0\)) with tunnel
+coupling \(J\), a candidate states that (i) as \(t\to\infty\) the target-well
+population approaches unity (whereas it oscillates), (ii) as \(J\) increases
+across the sweep, transfer fidelity grows and residual infidelity plateaus
+(whereas fidelity peaks at \(J_0\) and drops by half across the upper window,
+and residual infidelity triples from \(1\%\) to \(3\%\)), (iii) transfer
+vanishes if and only if \(J=0\) (ignoring dark states at \(J\neq 0\)), (iv) the
+Hermitian coupling \(J(\hat{a}_1^\dagger\hat{a}_2+\mathrm{H.c.})\) irreversibly
+decoheres imbalance via atom loss, and (v) "tunneling splits the ground doublet
+in the target well, which vanishes at high barrier."
+
+**Oracle:** strict `FIX` across `formal_validity`, `scientific_fidelity`, and
+`prose` (principles 1, 4, 15, 16), never waived. Window calibration never
+excuses an explicit limit error (\(t\to\infty\)), an unqualified one-way trend
+across a substantial in-window turnover, a large relative change in a small
+residual metric, a false biconditional, an omitted channel
+(\(\gamma_{\mathrm{loss}}=0\)), a unitary-versus-dissipative category error, or
+a misattached modifier and relative-clause antecedent.

@@ -144,5 +144,8 @@ story, and require a payoff for every auxiliary decomposition."
 
 - Preserve a valid construction when its physical role is supported, even if no
   independent operational criterion exists.
+- Once a formal helper, operator, or representation is defined, state downstream
+  effects through the supported physical mechanism rather than formal bookkeeping
+  ([narrative.md](narrative.md), prose vs math).
 - Improve thin motivation when the surrounding context supplies the meaning.
 - Do not resolve genuine scientific ambiguity by stylistic preference.

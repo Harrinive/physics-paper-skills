@@ -55,8 +55,9 @@ historical only.
 2. Handle a newly discovered scientific defect in the author's source as
    [quality-contract.md](quality-contract.md) says. Repair defects introduced
    by the candidate without treating them as author decisions.
-3. Build a short private physics spine, a note of what each paragraph is for,
-   a terminology-and-notation baseline, and any required object ledger before
+3. Build a short private physics spine (recording any established figure, table,
+   or parameter-sweep domains), a note of what each paragraph is for, a
+   terminology-and-notation baseline, and any required object ledger before
    drafting.
 4. Draft the edit. For substantive work, a correct formula does not excuse a
    poor object choice, unearned helper, or pointless normalization.
@@ -96,7 +97,10 @@ historical only.
    to write the live manuscript or file.
 8. Apply clear candidate fixes in one batch, rerun the banned-name scan, and
    recheck the affected axes on the touched sentences
-   ([scoped-review.md](scoped-review.md)).
+   ([scoped-review.md](scoped-review.md)). When a `FIX` flags a sentence that is
+   already sound, record `waive` with its reason rather than editing again; a
+   sentence flagged a third time or alternating between equivalent wordings goes
+   to the author as a decision instead of another rewrite.
    `USER_DECISION` goes to the author.
 9. Return the edited text and only the decisions that matter.
 
@@ -109,8 +113,8 @@ historical only.
 
 No version-2 path launches one reviewer per sentence. One sentence reviewer
 checks the whole declared coverage; one terminology-and-notation reviewer
-checks the whole edited unit. A principle hit launches a whole-unit specialist
-rather than a reviewer for the seed sentence.
+checks the whole edited unit. An unwaived principle hit launches a whole-unit
+specialist rather than a reviewer for the seed sentence.
 
 Those whole-unit reviews are the first review and the review at the close of
 the unit. After a repair, review only the touched sentences, with the rest

@@ -14,6 +14,8 @@ description: >-
 
 This skill is the **canon for outlining, structuring, and drafting the argument of a physics paper**—theoretical, analytical, computational, or experimental. It covers Stages 4 and 5 of **[`physics-paper-workflow`](../physics-paper-workflow/SKILL.md)**.
 
+In a publication manuscript the outline is the 1–2 page plan in `WRITING_GUIDE.md` or `manuscript-plan.md`, outside `Manuscript/` ([`latex-project-init`](../latex-project-init/SKILL.md)).
+
 Detailed sentence, object-choice, math, and passage-flow rules live in **[`physics-language-principles`](../physics-language-principles/SKILL.md)** (especially [narrative.md](../physics-language-principles/narrative.md) Group 2 for passage-level checks).
 
 ## Why and how to outline
@@ -22,7 +24,10 @@ Write the outline out before drafting running prose; it saves massive rewriting 
 
 - **Length and depth:** 1–2 pages long, with 2–3 levels of subdivision.
 - **Idea by idea, not word by word:** The outline need not script every sentence of every paragraph, but it must go **idea by idea**. Its real purpose is to force you to think through the **order of presentation**—how you will lead the reader step by step through your argument.
-  Detect: an outline whose items are bare topic nouns (*"Background"*, *"Numerical results"*, *"Error analysis"*) instead of the specific physical idea or claim established at each step.
+  Detect: an outline whose items are bare topic nouns (*"Background"*, *"Numerical results"*, *"Error analysis"*) instead of the specific physical idea or claim established at each step, or mega-bullets that pack an entire subsection into one paragraph-length item and hide the transitions between steps.
+- **Physical motivation before formal constructions or theorems:** Never posit a new construction, effective quantity, or regime of the paper cold. Lead the reader through the causal chain: (1) the physical goal or simple baseline expectation, (2) the physical complication or surprise that makes the baseline insufficient (warning the reader before a transition), (3) the physical or operational meaning of the new concept, and only then (4) the mathematical recipe to compute it or the theorem that characterizes it. In early overviews and roadmaps, gloss a named property by what it means physically (and any governing material or physical scale), not by the characterization theorem proved later.
+  *Bound:* Given model inputs and standard field symbols belong to Setup without a separate motivation arc; this four-step chain applies to new constructions, effective parameters, regimes, and conditions introduced by the paper.
+  Detect: for every bullet that defines a new quantity, configuration, or condition, check whether the mathematical construction or theorem appears before the physical need and meaning, or whether bullet $k+1$ relies on a concept that bullet $k$ has not yet motivated.
 - **Section map and page budget:**
   - Start with three or four sentences stating the question the paper answers, the core answer, and the target reader.
   - For each section, state the **question it answers for the reader** on the route of the paper and its approximate share of the page budget.
@@ -85,7 +90,7 @@ Once the outline is settled, drafting follows five rules:
    - *Do I still believe my claims?*
    - *Did I just find a better way to say or phrase my claims?*
    - *Will someone else believe me, too?*
-2. **Optional bullet-first bridge (for dense technical papers):** Before writing running prose, write every claim of each section as a single accurate sentence in a bullet list (`keypoints`), each paired with a LaTeX comment naming its source (`% Source: App. B, Prop. B.2` or `% Script: <x>.py, data <x>.json, key <k>`). Verify that reading the bullets alone gives a gap-free argument; this is the last stage where structural rearrangement is cheap.
+2. **Optional bullet-first bridge (for dense technical papers):** Before writing running prose, organize each section or subsection into `\paragraph*{...}` topic blocks of `keypoints` bullets, where each `\item` states **one complete claim or one logical step** (1–2 sentences) paired with a LaTeX comment naming its source (`% Source: App. B, Prop. B.2` or `% Script: <x>.py, data <x>.json, key <k>`). Do not pack a whole subsection into a single bullet. Verify that each bullet $(k)$ creates the physical question or need answered by bullet $(k+1)$ so reading the bullets alone gives a gap-free argument; this is the last stage where structural rearrangement is cheap.
 3. **Section bookends and the Setup boundary:**
    - Each main-text section opens with the question it answers and its place on the route of the paper, and closes with what the reader now has and what is still missing.
    - **Setup = given + minimal bookkeeping only:** A Setup section states only what is given and the minimal bookkeeping needed across sections; **new constructions built on them belong to the later sections that motivate and use them**. After the rest of the paper is drafted, trim Setup so it defines **only** what later sections actually use.
@@ -108,6 +113,8 @@ Once the outline is settled, drafting follows five rules:
 | Abstract, Intro ¶4, and Conclusion repeat the same sentences at the same specificity | Step up technical specificity at each pass as the reader gains context |
 | Main text bogged down in completeness conditions, routine algebra, or replication parameters | Keep what is needed to *believe* the claims in the main text; move replication and refereeing material to appendices |
 | Setup section defines a zoo of symbols, formal properties, or new constructions before they are motivated | Keep Setup to what is given + shared bookkeeping; move new constructions to the sections that motivate them and trim unused items after drafting |
+| Packing a whole subsection into one long multi-claim bullet that hides missing logical links | Split into `\paragraph*{...}` blocks of single-claim bullets (1–2 sentences each) so every step-to-step transition is explicit |
+| Positing a mathematical construction cold or substituting a characterization theorem for a physical definition | Lead from physical goal → baseline limitation → physical meaning of the object → mathematical recipe or characterization theorem |
 | Paragraphs that dump facts chronologically without a topic question or conclusion | Structure each paragraph as: Topic/question → Why it *has* to be this way → Conclusion reached |
 
 ## Related skills
@@ -121,3 +128,4 @@ Once the outline is settled, drafting follows five rules:
 | **[`physics-language-principles`](../physics-language-principles/SKILL.md)** | Sentence, story-bearing object, math, and passage-level language canon |
 | **[`physics-vocabulary`](../physics-vocabulary/SKILL.md)** | Registry and checker to keep terminology uniform across sections and appendices |
 | **[`physics-paper-editing-section`](../physics-paper-editing-section/SKILL.md)** | Section-scale review harness once a draft or bullet list is written |
+| **[`latex-project-init`](../latex-project-init/SKILL.md)** | Where the publication outline is stored |

@@ -56,9 +56,10 @@ sentences only, and a verdict on an untouched sentence stays current
 ([scoped-review.md](scoped-review.md)).
 
 The sentence reviewer records a hit map for principles `P01` through `P16`.
-Any `FIX`, or a `USER_DECISION` that is not a source-level scientific halt,
+A `FIX`, or a `USER_DECISION` that is not a source-level scientific halt,
 triggers a specialist sweep of the whole edited unit for that principle or its
-tightly coupled group. The first finding is evidence of a possible pattern;
+tightly coupled group, unless the editor waives that sentence as right as
+written. The first finding is evidence of a possible pattern;
 the specialist does not inspect only the originally flagged sentence. A
 source-level scientific `USER_DECISION` holds further review of the work that
 depends on it. Reviewers

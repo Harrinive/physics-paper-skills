@@ -104,9 +104,10 @@ merely because formulas were left textually unchanged.
    unit against the object ledger, surrounding manuscript, project vocabulary,
    and established field usage. It does not receive the source. This review is
    mandatory even when the sentence reviewer reports no terminology problem.
-4. Any sentence principle reported as `FIX`, or as a non-scientific
+4. A sentence principle reported as `FIX`, or as a non-scientific
    `USER_DECISION`, launches a whole-unit specialist for that principle or the
-   tightly coupled group defined in [review-prompts.md](review-prompts.md). The
+   tightly coupled group defined in [review-prompts.md](review-prompts.md),
+   unless the editor waives that sentence as right as written. The
    specialist searches beyond the originally flagged sentence. A source-level
    scientific `USER_DECISION` holds further review of the work that depends on it.
 5. One holistic physics-story reviewer checks the integrated candidate. When

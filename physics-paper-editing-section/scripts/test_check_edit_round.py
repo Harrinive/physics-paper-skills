@@ -1202,3 +1202,29 @@ class TestParagraphMapAndRulings(RoundCase):
         """The terminology reviewer reads names-and-symbols.md."""
         self.assertIn("names-and-symbols.md", self.first_packet("terminology"))
 
+    def test_packet_edit_intent_and_specialist_extra_canon_tuples(self):
+        """Chunk and Stage E packets record edit_intent, and specialist canon unpacks tuples."""
+        session = self.folder / "session.md"
+        session.write_text(session.read_text().replace("edit_intent: substantive",
+                                                       "edit_intent: copyedit"))
+        self.fill_documents()
+        chunk = self.manifest["chunks"][0]["id"]
+        self.run_cli("record", str(self.folder), "--chunk", chunk, "--role", "editor_closure",
+                     "--snapshot", self.prefix(chunk), "--summary", "closed")
+        code, out = self.run_cli("prompt", str(self.folder), "--role", "specialist",
+                                 "--chunk", chunk, "--principles", "P03,P15",
+                                 "--prompts", str(self.prompts))
+        self.assertEqual(code, 0, out)
+        packet = (self.folder / "packets" / f"{last_packet(self.folder)}.md").read_text()
+        self.assertIn("edit_intent copyedit;", packet)
+        canon_block = packet.split("## Canon (read before reviewing)\n\n")[1].split("\n\n## Scope")[0]
+        self.assertEqual(canon_block.count("names-and-symbols.md"), 1)
+        self.assertEqual(canon_block.count("narrative.md"), 1)
+        for c in self.manifest["chunks"]:
+            self.review_chunk(c["id"])
+        code, out = self.run_cli("prompt", str(self.folder), "--role", "holistic",
+                                 "--prompts", str(self.prompts))
+        self.assertEqual(code, 0, out)
+        stage_e_packet = (self.folder / "packets" / f"{last_packet(self.folder)}.md").read_text()
+        self.assertIn("edit_intent copyedit;", stage_e_packet)
+

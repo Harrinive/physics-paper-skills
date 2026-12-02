@@ -68,8 +68,8 @@ from pathlib import Path
 
 HARNESS_VERSION = 2
 MAX_SENTENCES = 12
-#: A chunk with more sentence or terminology reviews than this gets a note.
-MAX_REVIEWS_BEFORE_NOTE = 8
+#: A chunk with more sentence or terminology reviews than this (1 full + 1 touched + 1 close = 3) gets a note.
+MAX_REVIEWS_BEFORE_NOTE = 3
 
 AXES = (
     "scientific_fidelity",
@@ -1073,8 +1073,8 @@ context_revision: ctx-1
 ## Physics spine
 TODO: situation, mechanism, relevant quantities, principal result (the result line names every quantity the section states exactly).
 
-## Neighbouring context and conventions
-TODO
+## Neighbouring context, conventions, and established domains
+TODO: neighbouring context, notation conventions, and any established figure, table, or parameter-sweep domains.
 """
 
 LEDGER_TEMPLATE = """# Object ledger
@@ -1691,9 +1691,12 @@ ROLE_CANON = {"holistic_reviewer": ("SKILL.md", "narrative.md", "physical-lead.m
               "terminology_reviewer": ("SKILL.md", "sentence.md", "names-and-symbols.md",
                                        "physical-lead.md"),
               "principle_specialist": ("SKILL.md", "sentence.md")}
-SPECIALIST_EXTRA_CANON = {"P03": "names-and-symbols.md", "P15": "names-and-symbols.md",
-                          "P05": "narrative.md", "P13": "narrative.md", "P07": "narrative.md",
-                          "P11": "physical-lead.md", "P12": "math.md"}
+SPECIALIST_EXTRA_CANON: dict[str, tuple[str, ...] | str] = {
+    "P03": "names-and-symbols.md", "P15": ("names-and-symbols.md", "narrative.md"),
+    "P05": "narrative.md", "P13": "narrative.md", "P07": "narrative.md",
+    "P11": "physical-lead.md", "P12": ("math.md", "narrative.md"),
+    "P14": ("narrative.md",), "P16": ("narrative.md",),
+}
 REPORT_SCHEMA = """\
 Write your report as one JSON file (UTF-8) at REPORT_PATH, and nowhere else.
 Do not edit the manuscript or any other file.
@@ -1919,7 +1922,9 @@ def issue_packet(rnd: Round, chunk: dict, role: str, scope: str, covered: list[s
     skill_root = prompts.parent.parent / "physics-language-principles"
     names = list(ROLE_CANON[role])
     if role == "principle_specialist":
-        names += [SPECIALIST_EXTRA_CANON[p] for p in principles if p in SPECIALIST_EXTRA_CANON]
+        for p in principles:
+            extra = SPECIALIST_EXTRA_CANON.get(p, ())
+            names.extend((extra,) if isinstance(extra, str) else extra)
     canon = [str(skill_root / n) for n in dict.fromkeys(names)]
     if any("\\caption" in t for t in raw + before + after):
         canon.append(str(prompts.parent.parent / "physics-paper-figures" / "caption.md"))
@@ -1932,6 +1937,7 @@ def issue_packet(rnd: Round, chunk: dict, role: str, scope: str, covered: list[s
 
     lines = [f"# Review packet {pid}", "",
              f"round {rnd.folder.name}; chunk {chunk['id']}; role {role}; "
+             f"edit_intent {rnd.session.get('edit_intent', 'substantive')}; "
              f"chunk text sha256 {rnd.chunk_hash(chunk)[:12]}; "
              f"context {rnd.manifest['context_revision']}, ledger {rnd.manifest['ledger_revision']}",
              "", "## Task", "", prompt, "",
@@ -2482,7 +2488,9 @@ def issue_stage_e_packet(rnd: Round, role: str, prompts: Path) -> dict:
     context_file = rnd.folder / "reviewer-context.md"
     lines = [f"# Stage E packet {pid}", "",
              f"round {rnd.folder.name}; Stage E round {number}, reviewer {len(issued) + 1} of "
-             f"{STAGE_E_REVIEWERS[number]} ({role}); whole text sha256 {rnd.whole_hash()[:12]}; "
+             f"{STAGE_E_REVIEWERS[number]} ({role}); "
+             f"edit_intent {rnd.session.get('edit_intent', 'substantive')}; "
+             f"whole text sha256 {rnd.whole_hash()[:12]}; "
              f"context {rnd.manifest['context_revision']}, ledger {rnd.manifest['ledger_revision']}",
              "", "## Task", "", prompt, "",
              "## Scope of Stage E", "",
@@ -3265,7 +3273,8 @@ def evaluate(rnd: Round) -> tuple[list[str], list[str], list[str]]:
                         for s in mine)
                 if not served:
                     fixes.append(f"{cid}: principle {principle} was hit ({rec['_file']}) "
-                                 f"but no specialist ran afterwards")
+                                 f"but no specialist ran afterwards (or waive the flagged sentence "
+                                 f"with `waive --roles sentence` if sound)")
 
     # -- Stage E: at most two rounds of blind reviewers, combined and adjudicated ---------
     merged = stage_e_rounds(rnd)

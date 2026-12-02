@@ -15,6 +15,8 @@ description: >-
 
 This skill is the **canon for the claims of a physics paper**—theoretical, analytical, computational, or experimental. It is Stage 1 of **[`physics-paper-workflow`](../physics-paper-workflow/SKILL.md)**. Once you have your claims, you are 90% finished with the hardest intellectual work of the paper.
 
+The claims list is `WRITING_GUIDE.md` or `manuscript-plan.md` in a publication manuscript (outside `Manuscript/`) and `Sections/claims.tex` in a notes workspace ([`latex-project-init`](../latex-project-init/SKILL.md)).
+
 Detailed sentence, object, and math prose rules live in **[`physics-language-principles`](../physics-language-principles/SKILL.md)**; project terminology lives in **[`physics-vocabulary`](../physics-vocabulary/SKILL.md)**.
 
 ## What the claims of a paper are
@@ -83,3 +85,4 @@ Alongside the claims, tentatively decide which journal the paper targets; that c
 | **[`physics-paper-framing`](../physics-paper-framing/SKILL.md)** | Turning the claims into the abstract, introduction, conclusion, and cover letter |
 | **[`physics-language-principles`](../physics-language-principles/SKILL.md)** | Detailed sentence, object-choice, math, and passage-level language canon |
 | **[`physics-vocabulary`](../physics-vocabulary/SKILL.md)** | Keeping project terminology consistent with `project-vocabulary.json` |
+| **[`latex-project-init`](../latex-project-init/SKILL.md)** | Where the claims list is stored |

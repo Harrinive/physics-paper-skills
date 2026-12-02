@@ -7,7 +7,8 @@
       immutable original source and boundaries, current candidate, identifiers,
       and is selected by `CURRENT`.
 - [ ] `section-brief.md` contains the global physics spine whose result line
-      names every quantity the section states exactly (narrative.md, level of
+      names every quantity the section states exactly, plus any established
+      figure, table, or parameter-sweep domains (narrative.md, level of
       precision).
 - [ ] `paragraph-map.md` says what each paragraph is for, and every `story_check`
       was ruled from it.
@@ -99,7 +100,7 @@
 - [ ] A one-off coined technical label or mathematical alias is replaced,
       defined and justified, or removed before completion.
 - [ ] Reviewed work ran independent whole-unit sentence and terminology checks;
-      every principle hit triggered its whole-unit specialist.
+      every unwaived principle hit triggered its whole-unit specialist.
 - [ ] A newly discovered source-level scientific defect was logged with one
       recommended repair; only the work that depends on it waited; it did not
       become a limitation, and the round stayed open until the author ruled.

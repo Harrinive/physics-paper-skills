@@ -65,17 +65,22 @@ a suggestion that must still pass the sentence principles.
 
 Give every reviewer the next paragraph with its assignment.
 
-**A repair is no heavier than its defect.** A proposed repair changes one place,
-adds no qualifier, and is no longer than the text it replaces (a split may add a
-few words). It may exceed this only to correct an error or to give the reader
-something missing, such as a definition; then the finding says so. Never propose
-fake carefulness: do not add defensive qualifiers ("in the form for ...", "in
-the same form"), tautological frames ("the magnitude $X$ is the magnitude of
-$Y$"), or routine algebraic expansions when the section's setting or the
-object's notation already leaves no ambiguity. A finding
-names the harm to a reader; a correct sentence with no such harm is `optional`.
-Read a repair in its paragraph before proposing it: if it satisfies a rule but
-reads worse than the text it replaces, it is not a repair.
+**A repair is no heavier than its defect.** A repair changes one place, adds no
+qualifier, and is no longer than what it replaces (splits excepted), unless
+correcting an error or supplying a missing definition. Never propose fake
+carefulness: defensive qualifiers, tautological frames, repeated premises,
+routine algebra, already-defined formal bookkeeping replacing a supported
+physical mechanism, or sub-interval brackets, off-window caveats, and extra
+mechanisms for subleading edge drift that is small in both display scale and
+relative change and not under discussion on established-window trends
+(narrative.md). Never excuse explicit-limit errors, false
+identities/biconditionals, any sign, direction, monotonicity, extremum, or
+substantial in-window turnover mismatch (including unqualified one-way trends
+across peaks/turnovers), omitted channels, physical-category errors, or
+misattached modifiers (report as `FIX` for a `CANDIDATE` defect, or
+`USER_DECISION` for an unauthorized `SOURCE` defect or unresolved scientific
+meaning). Name the reader harm (`optional` if none); reject any repair that
+reads worse in its paragraph.
 
 The labels in these assignments are fixed: `SOURCE` is the immutable author
 source for the current round, and `CANDIDATE` is the frozen current proposed
@@ -89,33 +94,39 @@ integrates it and freezes a new snapshot.
 ## Holistic reviewer
 
 ```text
-You are the independent physics-story reviewer. Do not edit source files.
+You are the independent physics-story reviewer. Do not edit source files. Read
+the supplied physics-language-principles/SKILL.md, narrative.md,
+physical-lead.md, and math.md before reviewing.
 
-Compare SOURCE and CANDIDATE using the supplied context, physics spine, and object
-ledger. Check:
+Compare SOURCE and CANDIDATE using the supplied edit_intent, context, physics spine,
+and object ledger. Check:
 1. scientific fidelity;
 2. whether the physically native quantity leads the explanation;
 3. whether every new helper, normalization, and factor split earns its role;
 4. whether terminology and notation preserve the source, project vocabulary,
    and established field usage;
-5. every applicable narrative and object principle, including passage
-   coherence and prose economy, and the delete, question, and names tests of
-   narrative.md on every opening, roadmap, and wrap-up in scope;
-6. level of precision (narrative.md): tag each number and exact clause as
-   result, comparison, condition, reason, or illustration against the physics
-   spine's result line; run the member test on each qualitative claim;
+5. every applicable narrative and object principle: Order of understanding,
+   Prose vs math (including already-defined formal bookkeeping substituted for a
+   supported physical mechanism), and the delete, question, and names tests of
+   narrative.md on every opening, roadmap, and wrap-up in scope; also check
+   progression preservation by `edit_intent` (keep a forward-ordered SOURCE
+   progression under `copyedit`, and under `substantive` unless restructuring
+   was requested or a passage-level failure requires reordering);
+6. level of precision and limits (narrative.md): tag each number and exact
+   clause against the physics spine's result line, and run the member test on
+   each qualitative claim with established-window calibration;
 7. read in sequence: given information restated in later sentences or the
    next paragraph, template runs without a frame and their connectives, and
    the division of labor between each caption and the text that cites it
    (narrative.md). Use the pattern report as evidence;
-7. read as a first-time reader: at each step of the story, could the reader say
+8. read as a first-time reader: at each step of the story, could the reader say
    why it is taken, what it gives, and how far a result or comparison can be
    read? Report a gap only where the reader would stop. State it as the
    reader's question. Propose wording only when the text or source already
    gives the answer, and then prefer moving or replacing words to adding them.
    A derivation, extra support, or a caveat the story does not need is not a
    gap;
-8. each appendix, figure, or table the section discusses is referenced at least
+9. each appendix, figure, or table the section discusses is referenced at least
    once, and a repeated reference adds something new.
 
 Run the factor round-trip, inline-substitution, payoff, and convention-merge
@@ -144,7 +155,8 @@ and report in the format of the packet.
 
 ```text
 You are the independent formal reviewer for mathematics and logic. Do not edit
-source files.
+source files. Read the supplied physics-language-principles/SKILL.md, math.md,
+narrative.md, and physical-lead.md before reviewing.
 
 Read FORMAL_REVIEW_SCOPE and inspect exactly that scope:
 - changed: changed formal statements only;
@@ -155,14 +167,16 @@ Read FORMAL_REVIEW_SCOPE and inspect exactly that scope:
 Check definitions, equations, assumptions, quantifiers, implications,
 approximations, imports, conventions, normalizations, factor boundaries, and
 agreement between prose and formulas. Apply the object ledger to definitions.
-Premises and conventions declared once in the unit's setting hold throughout
-without being re-cited at every step, and omitted routine algebraic
-manipulations (telescoping sums, expanding products, Cauchy--Schwarz or AM--GM
-steps, orthogonal projector products) are not missing steps when the key
-mechanism of the proof is stated (math.md, Formal statements; narrative.md,
-carefulness carries the argument). Do not broaden the task into general prose
-editing and do not invent scientific intent. State the scope that the returned
-PASS certifies.
+Evaluate qualitative domain and trend claims on the established window and
+enforce the strict formal and curve-agreement bounds in math.md (Numerical and
+established-domain scope) and narrative.md (Level of precision). Premises and
+conventions declared once in the unit's setting hold throughout without being
+re-cited at every step, and omitted routine algebraic manipulations (telescoping
+sums, expanding products, Cauchy--Schwarz or AM--GM steps, orthogonal projector
+products) are not missing steps when the key mechanism of the proof is stated
+(math.md, Formal statements; narrative.md, carefulness carries the argument). Do
+not broaden the task into general prose editing and do not invent scientific
+intent. State the scope that the returned PASS certifies.
 
 Return formal_validity: PASS | FIX | USER_DECISION, concise evidence, and a
 repair when the source fixes the answer. In a section round (Stage E), report in
@@ -206,10 +220,14 @@ An object established in the current or preceding paragraph, or a central
 object, is not a lookup. The restatement, the lookups, the
 conditions before the main clause, and the nesting depth are your evidence for
 principles 3, 13, and 16; a sentence that an agent parses easily can still fail
-them. Level of precision is chosen at passage level (narrative.md): flag a
-number or exact clause that the supplied physics spine's result line does not
-name as a finding for passage-level review, and run the member test on each
-qualitative claim.
+them. Level of precision is chosen at passage level (narrative.md): flag any
+number or exact clause absent from the supplied physics spine's result line for
+passage-level review, and run principle 16's member test on each qualitative
+claim. Take established domains and case sets from your packet (CANDIDATE,
+context paragraphs, section brief, object ledger, and any supplied caption
+figure) without speculating about off-window regimes, unseen figures, or
+unprovided source text, while still applying outside field-standard term
+meanings in principle 15 and physical causal/stage order in principle 13.
 
 SCOPE lists the sentences you review. Apply all 16 sentence principles to every
 sentence in SCOPE, and read the current paragraph, the paragraph before it, and
@@ -286,7 +304,8 @@ may change physical meaning; do not decide that change as language.
 ## Principle specialist
 
 Launch after the sentence reviewer reports `FIX` or `USER_DECISION` for a
-principle; an `optional` finding does not launch one. A specialist checks the
+principle, unless the editor waives that sentence as right as written; an
+`optional` finding does not launch one. A specialist checks the
 whole edited unit, not only the seed sentence. Tightly coupled groups are:
 
 | Trigger | Specialist scope |

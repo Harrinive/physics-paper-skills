@@ -11,11 +11,11 @@ Complete these fields before drafting:
 ```text
 Source claims that must remain
 - mechanism:
-- scope and limitations:
+- scope, established figure/table/sweep domains, and limitations:
 - claim strength:
 
 Physics spine
-- physical situation:
+- physical situation and established domain/window:
 - mechanism:
 - relevant quantity:
 - conclusion:

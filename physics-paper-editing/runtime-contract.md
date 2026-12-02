@@ -81,7 +81,8 @@ capabilities as unknown.
   close; a repair is re-reviewed on its touched sentences only
   ([scoped-review.md](scoped-review.md)). Neither reviewer receives the source.
 - A sentence-principle hit launches one whole-unit specialist for that
-  principle or tightly coupled group; never one reviewer per sentence.
+  principle or tightly coupled group, unless that sentence is waived as right
+  as written; never one reviewer per sentence.
 - `reviewed` also launches one holistic reviewer and, when
   `formal_review_scope` is not `none`, one formal reviewer with the scope
   selected in [adaptive-routing.md](adaptive-routing.md).
